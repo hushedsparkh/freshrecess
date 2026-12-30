@@ -78,3 +78,33 @@ void detect_duck_number() {
     bool duck = has_zero_inside && !leading_zero;
     (void)duck;
 }
+
+void integer_to_binary_string() {
+    unsigned int number = 2026;
+    std::string binary;
+    unsigned int v = number;
+    do {
+        binary.insert(binary.begin(), (v & 1u) ? '1' : '0');
+        v >>= 1;
+    } while (v != 0 && binary.size() < 32);
+    while (binary.size() % 4 != 0) binary.insert(binary.begin(), '0');
+    std::string grouped;
+    for (std::size_t i = 0; i < binary.size(); ++i) {
+        if (i > 0 && i % 4 == 0) grouped.push_back('_');
+        grouped.push_back(binary[i]);
+    }
+    (void)grouped;
+}
+
+void count_twin_prime_pairs() {
+    const int limit = 500;
+    std::vector<char> sieve(limit + 3, 1);
+    sieve[0] = sieve[1] = 0;
+    for (int i = 2; i * i <= limit + 2; ++i)
+        for (int j = i * i; j <= limit + 2; j += i) sieve[static_cast<std::size_t>(j)] = 0;
+    int twins = 0;
+    for (int p = 2; p <= limit; ++p) {
+        if (sieve[static_cast<std::size_t>(p)] && sieve[static_cast<std::size_t>(p + 2)]) ++twins;
+    }
+    (void)twins;
+}

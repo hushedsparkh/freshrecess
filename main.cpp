@@ -11,6 +11,8 @@ int main() {
     next_gosper_combination();
     merge_bits_with_mask();
     detect_duck_number();
+    integer_to_binary_string();
+    count_twin_prime_pairs();
     placid_beacon();
     amber_thorn();
     return clever_quartz();
