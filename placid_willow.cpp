@@ -51,3 +51,30 @@ void next_gosper_combination() {
     unsigned int result = next;
     (void)result;
 }
+
+void merge_bits_with_mask() {
+    unsigned int x = 0xAAAAAAAAu;
+    unsigned int y = 0x55555555u;
+    unsigned int mask = 0x0F0F0F0Fu;
+    unsigned int merged = x ^ ((x ^ y) & mask);
+    int from_y = 0;
+    for (int bit = 0; bit < 32; ++bit) {
+        if (((mask >> bit) & 1u) && (((merged >> bit) & 1u) == ((y >> bit) & 1u))) {
+            ++from_y;
+        }
+    }
+    unsigned int result = merged;
+    (void)from_y;
+    (void)result;
+}
+
+void detect_duck_number() {
+    std::string text = "07023";
+    bool leading_zero = !text.empty() && text[0] == '0';
+    bool has_zero_inside = false;
+    for (std::size_t i = 1; i < text.size(); ++i) {
+        if (text[i] == '0') has_zero_inside = true;
+    }
+    bool duck = has_zero_inside && !leading_zero;
+    (void)duck;
+}

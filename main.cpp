@@ -9,6 +9,8 @@ int main() {
     unpack_word_into_flags();
     validate_sudoku_rows_columns();
     next_gosper_combination();
+    merge_bits_with_mask();
+    detect_duck_number();
     placid_beacon();
     amber_thorn();
     return clever_quartz();
