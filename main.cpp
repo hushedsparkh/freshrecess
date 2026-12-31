@@ -7,7 +7,6 @@ extern "C" void amber_thorn();
 int main() {
     count_ones_swar();
     unpack_word_into_flags();
-    validate_sudoku_rows_columns();
     next_gosper_combination();
     merge_bits_with_mask();
     detect_duck_number();

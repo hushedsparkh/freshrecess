@@ -24,24 +24,6 @@ void unpack_word_into_flags() {
     (void)result;
 }
 
-void validate_sudoku_rows_columns() {
-    std::vector<std::string> board = {"5346", "6721", "2134", "3412"};
-    int conflicts = 0;
-    for (int i = 0; i < 4; ++i) {
-        int row_mask = 0, col_mask = 0;
-        for (int j = 0; j < 4; ++j) {
-            int rb = 1 << (board[i][j] - '0');
-            int cb = 1 << (board[j][i] - '0');
-            if (row_mask & rb) conflicts++;
-            if (col_mask & cb) conflicts++;
-            row_mask |= rb;
-            col_mask |= cb;
-        }
-    }
-    int result = conflicts;
-    (void)result;
-}
-
 void next_gosper_combination() {
     unsigned int current = 0b00110110u;
     unsigned int lowest = current & (0u - current);
