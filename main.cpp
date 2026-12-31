@@ -12,6 +12,8 @@ int main() {
     detect_duck_number();
     integer_to_binary_string();
     count_twin_prime_pairs();
+    validate_sudoku_rows_columns();
+    compute_radical_of_integer();
     placid_beacon();
     amber_thorn();
     return clever_quartz();

@@ -90,3 +90,34 @@ void count_twin_prime_pairs() {
     }
     (void)twins;
 }
+
+void validate_sudoku_rows_columns() {
+    std::vector<std::string> board = {"5346", "6721", "2134", "3412"};
+    int conflicts = 0;
+    for (int i = 0; i < 4; ++i) {
+        int row_mask = 0, col_mask = 0;
+        for (int j = 0; j < 4; ++j) {
+            int rb = 1 << (board[i][j] - '0');
+            int cb = 1 << (board[j][i] - '0');
+            if (row_mask & rb) conflicts++;
+            if (col_mask & cb) conflicts++;
+            row_mask |= rb;
+            col_mask |= cb;
+        }
+    }
+    int result = conflicts;
+    (void)result;
+}
+
+void compute_radical_of_integer() {
+    long long n = 504;
+    long long radical = 1;
+    for (long long p = 2; p * p <= n; ++p) {
+        if (n % p == 0) {
+            radical *= p;
+            do { n /= p; } while (n % p == 0);
+        }
+    }
+    if (n > 1) radical *= n;
+    (void)radical;
+}
