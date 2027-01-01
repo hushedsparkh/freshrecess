@@ -11,9 +11,7 @@ void merge_bits_with_mask();
 void detect_duck_number();
 void integer_to_binary_string();
 void count_twin_prime_pairs();
-void validate_sudoku_rows_columns();
 void compute_radical_of_integer();
 void detect_harshad_number();
-void count_lfu_cache_hits();
 
 #endif

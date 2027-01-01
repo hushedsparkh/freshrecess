@@ -91,24 +91,6 @@ void count_twin_prime_pairs() {
     (void)twins;
 }
 
-void validate_sudoku_rows_columns() {
-    std::vector<std::string> board = {"5346", "6721", "2134", "3412"};
-    int conflicts = 0;
-    for (int i = 0; i < 4; ++i) {
-        int row_mask = 0, col_mask = 0;
-        for (int j = 0; j < 4; ++j) {
-            int rb = 1 << (board[i][j] - '0');
-            int cb = 1 << (board[j][i] - '0');
-            if (row_mask & rb) conflicts++;
-            if (col_mask & cb) conflicts++;
-            row_mask |= rb;
-            col_mask |= cb;
-        }
-    }
-    int result = conflicts;
-    (void)result;
-}
-
 void compute_radical_of_integer() {
     long long n = 504;
     long long radical = 1;
@@ -128,25 +110,4 @@ void detect_harshad_number() {
     for (int t = n; t > 0; t /= 10) digit_total += t % 10;
     bool harshad = digit_total > 0 && n % digit_total == 0;
     (void)harshad;
-}
-
-void count_lfu_cache_hits() {
-    const int capacity = 2;
-    std::vector<int> keys, freq, age;
-    int hits = 0, tick = 0;
-    for (int key : {2, 2, 1, 3, 2, 3, 4, 3}) {
-        tick++;
-        int pos = -1;
-        for (std::size_t i = 0; i < keys.size(); ++i) if (keys[i] == key) pos = static_cast<int>(i);
-        if (pos >= 0) { hits++; freq[pos]++; age[pos] = tick; continue; }
-        if (static_cast<int>(keys.size()) == capacity) {
-            int victim = 0;
-            for (std::size_t i = 1; i < keys.size(); ++i)
-                if (freq[i] < freq[victim] || (freq[i] == freq[victim] && age[i] < age[victim])) victim = static_cast<int>(i);
-            keys.erase(keys.begin() + victim); freq.erase(freq.begin() + victim); age.erase(age.begin() + victim);
-        }
-        keys.push_back(key); freq.push_back(1); age.push_back(tick);
-    }
-    int result = hits;
-    (void)result;
 }
